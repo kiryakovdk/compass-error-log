@@ -1,11 +1,11 @@
 {
-  "name": "Compass Error Log",
-  "short_name": "Compass Log",
+  "name": "Compass Error Log · UI Test",
+  "short_name": "Compass Test",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101923",
-  "theme_color": "#101923",
+  "background_color": "#111820",
+  "theme_color": "#111820",
   "icons": [
     {
       "src": "./icon.svg",
@@ -13,5 +13,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./?ui-test-v1"
 }

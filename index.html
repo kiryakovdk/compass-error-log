@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101923"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Compass Log"><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><title>Compass Error Log</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Compass Test"><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><title>Compass Error Log · UI Test</title>
 <script src="./astronomy.browser.min.js"></script>
 <style>
 :root{color-scheme:dark;--panel:#14212d;--field:#0c1721;--line:#2c4051;--txt:#edf4f8;--muted:#9aabba;--accent:#70d6c5}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#172a3a,#0b121a 55%);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--txt)}main{max-width:900px;margin:auto;padding:24px 15px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.tag{color:var(--accent);font-size:11px;letter-spacing:.16em;font-weight:800}.top h1{font-size:clamp(26px,5vw,36px);margin:6px 0}.muted{color:var(--muted);font-size:13px}.mark{border:1px solid var(--line);border-radius:13px;padding:10px;color:var(--accent);font-weight:800}.tabs{display:flex;gap:6px;background:#09131c;padding:5px;border-radius:13px;margin-bottom:14px}.tabs button{flex:1;padding:11px 5px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700}.tabs button.active{background:#203344;color:var(--txt)}.card{background:#14212def;border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0}.card h2{font-size:16px;margin:0 0 14px}.section{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.1em;margin:19px 0 10px}.section:first-child{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field span{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;background:var(--accent);color:#08201c;font-weight:850;padding:14px;width:100%;margin-top:14px;font-size:14px}.secondary{background:#203344;color:var(--txt);border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-weight:700}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#0b1721;border:1px solid var(--line);border-radius:12px;padding:13px}.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.metric strong{font-size:24px;color:var(--accent)}.metric .detail{font-size:12px;color:var(--muted);margin-top:4px}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:18px}.hidden{display:none!important}.warning{background:#392a18;border:1px solid #72552b;color:#f5d9a7;border-radius:11px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:24px 0}@media(max-width:600px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){main{padding:18px 11px 35px}.card{padding:14px}.field input,.field select{padding:11px}.tabs button{font-size:12px}.metric strong{font-size:21px}}
@@ -148,23 +148,152 @@ button{min-height:44px;-webkit-tap-highlight-color:transparent}
 .catalog-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
 #selectedVisibility{margin-top:5px;color:#d8c39a}
 @media(max-width:420px){.celestial-picker{padding:11px}.celestial-list{gap:6px}.celestial-option{padding:9px;min-height:62px}.category-tabs button{padding:8px 10px}}
+
+/* v1.21.1-ui1 — isolated mobile UI prototype.
+   Interaction references: Open UI Family bottom navigation, Linear issue picker,
+   Apple Compass readout and Calculator anchored controls. Original visuals/code. */
+:root{color-scheme:dark;--bg:#0e151d;--panel:#17222d;--field:#101923;--line:#364557;--txt:#f2f5f8;--muted:#a9b8c5;--accent:#a6e5d7;--gold:#e5c27b;--dock:#111b26;--sel:#25443f;--border-focus:#a6e5d7;--warning-bg:#33291c;--warning-text:#f9dfad;--warning-line:#82643f}
+:root[data-night="true"]{--bg:#10100f;--panel:#191817;--field:#11100f;--line:#4a3e33;--txt:#e8c89f;--muted:#c0a789;--accent:#ecc28c;--gold:#f3b77f;--dock:#191512;--sel:#3e3022;--border-focus:#f3cb93;--warning-bg:#3b291a;--warning-text:#ffd9a8;--warning-line:#8d5d35}
+html{scroll-padding-top:12px;scroll-padding-bottom:180px;min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);letter-spacing:0;padding:0;overflow-x:hidden}
+main{width:100%;max-width:860px;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(164px + env(safe-area-inset-bottom,0px));margin:auto}
+.top{display:flex;align-items:flex-start;gap:12px;border:0;padding:3px 0 14px;margin:0}
+.tag{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.test-badge{display:inline-flex;border:1px solid var(--warning-line);background:var(--warning-bg);color:var(--warning-text);padding:3px 6px;border-radius:4px;font-size:9px;letter-spacing:.05em}
+.top h1{font-size:clamp(23px,6.1vw,34px);line-height:1.08;letter-spacing:-.043em;font-weight:780;margin:9px 0 5px}
+.top .muted{font-size:12px;color:var(--muted)}
+.theme-switch{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:55px;min-height:58px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:15px;font-size:10px;font-weight:750}
+.theme-switch svg{width:24px;height:24px}.theme-switch[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#deviceStatus{background:var(--panel);padding:9px 10px;gap:6px;border-color:var(--line);color:var(--muted);font-size:11px;margin:0 0 12px;line-height:1.3}
+#deviceStatus .status-detail{white-space:normal;text-align:right;font-size:10px;max-width:55%}
+#deviceStatus .status-dot{box-shadow:none;flex:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;margin:12px 0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.section{font-size:11px;letter-spacing:.105em;color:var(--muted);font-weight:780;border-top:1px solid var(--line);padding-top:19px;margin:23px 0 11px}
+.section:first-child{border-top:0;padding:0;margin:0 0 13px}
+.field{gap:7px}.field span,.coord-caption{font-size:11px;line-height:1.25;color:var(--muted);font-weight:720;letter-spacing:.035em}
+.field input,.field select,.coord-control select{font-size:16px;min-height:48px;color:var(--txt);background:var(--field);border:1px solid var(--line);border-radius:11px;box-shadow:none;padding:11px 10px;outline:none}
+.field input::placeholder{color:var(--muted);opacity:.64}
+.field input:focus,.field select:focus,.coord-control select:focus{border-color:var(--border-focus);box-shadow:0 0 0 2px var(--border-focus);background:var(--field);outline:none}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--border-focus);outline-offset:3px}
+button{color:var(--txt);min-height:44px}
+button[disabled]{opacity:.47;cursor:not-allowed;filter:none;transform:none}
+.secondary{background:var(--field);color:var(--txt);border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:720;padding:11px;box-shadow:none}
+.btn{background:var(--accent);color:var(--bg);font-size:14px;letter-spacing:.01em;font-weight:800;border-radius:12px;box-shadow:none;min-height:50px}
+.btn:active,.secondary:active{transform:scale(.99)}
+.note,.position-hint,.field-hint,.catalog-note{color:var(--muted);line-height:1.5;font-size:12px;letter-spacing:0}
+.utc-chip{background:var(--field);min-height:48px;color:var(--muted);border-color:var(--line)}
+.position-panel{background:var(--field);border-color:var(--line);box-shadow:none;padding:12px}
+.position-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.coord-caption{padding:2px 3px 6px;display:flex;justify-content:space-between}
+.coord-caption small{font-weight:600;opacity:.8}
+.coord-control{background:var(--panel);border-color:var(--line);border-radius:12px;padding:5px;gap:3px}
+.coord-control select{flex:1 1 0;min-width:0;padding:9px 1px;text-align:center;min-height:44px}
+.coord-control select:last-child{flex:0 0 44px;color:var(--accent)}
+.coord-control span{color:var(--muted)}
+.angle-adjust{grid-template-columns:46px minmax(0,1fr) 46px;gap:4px}
+.angle-adjust button{height:48px;min-height:48px;border-radius:11px;border-color:var(--line);background:var(--sel);color:var(--txt);font-size:22px}
+.angle-adjust button:active{background:var(--accent);color:var(--bg)}
+.warning,.validation-box{color:var(--warning-text);background:var(--warning-bg);border-color:var(--warning-line);font-size:12px}
+.validation-box.error{background:#39241f;border-color:#a1655c;color:#ffe0db}
+.tabs{position:fixed;top:auto;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,860px);height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:3px;z-index:20;margin:0;border:1px solid var(--line);border-bottom:0;border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-left-radius:0;border-bottom-right-radius:0;background:var(--dock);box-shadow:0 -7px 26px #0005;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tabs button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:54px;padding:5px 2px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:13px;font-size:10px;font-weight:700;letter-spacing:0}
+.tabs button svg{height:24px;width:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.active{background:var(--sel);border-color:var(--line);color:var(--accent);box-shadow:none}
+.entry-actions{position:fixed;z-index:19;bottom:calc(69px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(100%,860px);padding:9px 13px 10px;background:var(--dock);border:1px solid var(--line);border-top-left-radius:18px;border-top-right-radius:18px;box-shadow:0 -7px 20px #0004}
+.entry-action-status{margin:0 0 7px;font-size:11px;color:var(--muted);text-align:left;min-height:15px;line-height:1.2}
+.entry-action-buttons{display:grid;grid-template-columns:1.13fr 1fr;gap:8px}
+.entry-action-buttons .btn,.entry-action-buttons .secondary{margin:0;min-height:48px;padding:9px 7px;font-size:14px;font-weight:780}
+.entry-action-buttons #save:not([disabled]){color:var(--accent);border-color:var(--accent);background:var(--sel)}
+.body-picker-trigger{display:flex;align-items:center;width:100%;text-align:left;gap:12px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-height:74px}
+.body-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;background:var(--sel);border-radius:11px;color:var(--accent);font-size:22px}
+.body-picker-copy{display:grid;gap:3px;flex:1;min-width:0;color:var(--txt)}
+.body-picker-copy small{color:var(--muted);font-size:9px;letter-spacing:.09em;font-weight:800}.body-picker-copy b{font-size:19px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.body-picker-copy>span{font-size:11px;line-height:1.35;color:var(--muted)}
+.body-picker-trigger>svg{width:21px;height:21px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.sheet-overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:#000a;touch-action:none}
+.sheet-panel{position:relative;width:min(100%,680px);max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 80px #0007;animation:sheetEnter .18s ease-out}
+.sheet-handle{width:37px;height:4px;border-radius:99px;background:var(--muted);opacity:.45;margin:0 auto 13px}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheet-heading h2{font-size:24px;line-height:1.1;margin:7px 0 3px;letter-spacing:-.04em}
+.sheet-close{border:1px solid var(--line);border-radius:50%;background:var(--field);width:44px;min-width:44px;height:44px;color:var(--txt);font-size:27px;line-height:1}
+.sheet-open{overflow:hidden}
+@keyframes sheetEnter{from{transform:translateY(25px);opacity:.65}to{transform:none;opacity:1}}
+.celestial-picker{background:none;border:0;border-radius:0;margin:12px 0 0;padding:0}
+.category-tabs button,.quick-stars button{min-height:44px;border-radius:10px;border-color:var(--line);background:var(--field);font-size:11px;color:var(--muted)}
+.category-tabs button.active{color:var(--accent);background:var(--sel);border-color:var(--accent)}
+.quick-stars button{color:var(--gold)}
+.catalog-toggle{min-height:44px;font-size:12px}.catalog-toggle input{width:20px;height:20px;accent-color:var(--accent)}
+.celestial-list{max-height:none;overflow:visible}
+.celestial-option{background:var(--field);border:1px solid var(--line);border-radius:12px;min-height:69px;color:var(--txt);padding:11px 10px;text-align:left}
+.celestial-option.selected{border-color:var(--accent);background:var(--sel)}
+.celestial-option b{color:var(--txt)}.celestial-option small{font-size:11px;color:var(--muted)}.low-tag{color:var(--warning-text)}
+#azPreview{background:var(--field);box-shadow:none;border:1px solid var(--line)!important;border-radius:13px;padding:14px}
+#azPreview strong{font-size:35px;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric{background:var(--field);border-color:var(--line);box-shadow:none;border-radius:13px}
+.metric small{color:var(--muted);font-size:10px}.metric strong{color:var(--txt);font-variant-numeric:tabular-nums}.metric .detail{color:var(--muted)}
+.result-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.result-hero{background:var(--field);border-color:var(--line);box-shadow:none;padding:15px 13px;border-radius:14px}
+.result-hero::after{display:none}.gyro-hero{grid-column:1/-1;background:var(--sel);border-color:var(--accent)}
+.result-hero .hero-label{font-size:10px;color:var(--muted)}.gyro-hero .hero-label{color:var(--accent)}
+.result-hero strong,.dev-hero strong{color:var(--txt);font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.08;font-size:clamp(24px,6vw,41px);margin:9px 0}
+.gyro-hero strong{font-size:clamp(44px,12vw,65px);color:var(--accent)}
+.hero-formula,.hero-foot{color:var(--muted);font-size:10px}.hero-foot{margin-top:10px;padding-top:8px;border-color:var(--line)}
+.result-kicker,.result-stamp{color:var(--gold)}.result-stamp{border-color:var(--line);background:var(--field)}
+#quickResults .metric:first-child{grid-column:1/-1;background:var(--sel);border-color:var(--accent)}
+#quickResults .metric:first-child strong{font-size:40px;color:var(--accent)}
+.history-cards{display:grid;gap:9px;margin:14px 0}
+.history-record{padding:13px;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.history-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.history-header b{font-size:16px;color:var(--txt)}.history-header time{font-size:11px;color:var(--muted)}
+.history-record-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.history-record-metrics>div{display:grid;gap:4px;min-width:0}
+.history-record-metrics small{font-size:10px;color:var(--muted);line-height:1.2}
+.history-record-metrics b{font-size:clamp(12px,4vw,20px);color:var(--txt);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.history-record-metrics>div:first-child b{color:var(--accent)}
+.history-record p{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.full-log{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.full-log summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;padding:12px;list-style:none;color:var(--txt);font-weight:700;font-size:13px}
+.full-log summary::-webkit-details-marker{display:none}.full-log summary span{font-size:22px;color:var(--muted)}.full-log[open] summary span{transform:rotate(90deg)}
+.tablewrap{max-width:100%;overflow-x:auto;border-top:1px solid var(--line)}
+table{font-size:12px}th,td{border-color:var(--line)}th{color:var(--muted)}
+footer,.app-version{color:var(--muted);line-height:1.45}
+.app-version{flex-wrap:wrap;font-size:9px;gap:5px}.app-version b{color:var(--accent)}
+@media(max-width:600px){
+ main{padding-left:12px;padding-right:12px;padding-bottom:calc(173px + env(safe-area-inset-bottom,0px))}
+ .card{padding:15px}.top .muted{font-size:11px}.position-grid{grid-template-columns:1fr}
+ .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three>.field:last-child{grid-column:1/-1}
+ #quick .grid>.field:nth-child(2){grid-column:1/-1}
+ .field input,.field select{font-size:16px}.section{font-size:11px}.tablewrap{width:100%}
+}
+@media(max-width:360px){main{padding-left:8px;padding-right:8px}.card{padding:12px}.result-hero{padding:13px 9px}.result-hero strong,.dev-hero strong{font-size:25px}.gyro-hero strong{font-size:43px}.history-record{padding:10px}.sheet-panel{padding-left:10px;padding-right:10px}.celestial-option{min-height:74px}.celestial-list{grid-template-columns:1fr}.top .tag{font-size:9px}.theme-switch{min-width:50px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+
 </style></head><body><main>
-<div class="top"><div><div class="tag">BRIDGE TOOLS · NAVIGATION</div><h1>Compass Error Log</h1><div class="muted">Celestial observation calculator</div></div><div class="mark">CC<br>LOG</div></div>
-<div id="updateNotice" role="status" aria-live="polite"><div class="update-copy"><b>Доступна новая версия</b><span id="updateVersion">Обновление Compass Error Log</span></div><button class="secondary" id="applyUpdate" type="button">Обновить</button></div><div id="deviceStatus" class="offline" role="status" aria-live="polite"><div class="status-left"><span class="status-dot"></span><b id="connectionLabel">Проверка режима...</b></div><span class="status-detail" id="cacheLabel">Локальное сохранение</span></div><div class="tabs"><button class="active" data-view="entry">Новая запись</button><button data-view="quick">Quick Calc</button><button data-view="history">Журнал</button><button data-view="deviation">Deviation Card</button></div>
+<header class="top"><div><div class="tag">BRIDGE TOOLS <span class="test-badge">UI TEST</span></div><h1>Compass Error Log</h1><div class="muted">UI prototype · not for operational navigation</div></div><button class="theme-switch" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle night mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.3A8.8 8.8 0 0 1 8.7 4 8.8 8.8 0 1 0 20 15.3Z"/></svg><span>Night</span></button></header>
+<div id="updateNotice" role="status" aria-live="polite"><div class="update-copy"><b>Доступна новая версия</b><span id="updateVersion">Обновление Compass Error Log</span></div><button class="secondary" id="applyUpdate" type="button">Обновить</button></div><div id="deviceStatus" class="offline" role="status" aria-live="polite"><div class="status-left"><span class="status-dot"></span><b id="connectionLabel">Проверка режима...</b></div><span class="status-detail" id="cacheLabel">Локальное сохранение</span></div><nav class="tabs" aria-label="Compass Error Log navigation">
+<button type="button" class="active" data-view="entry" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2.4 4.8-4.8 2.4 2.4-4.8z"/></svg><span>Entry</span></button>
+<button type="button" data-view="quick"><svg viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2m3 0h2m-7 3h2m3 0h2m-7 3h2m3 0h2"/></svg><span>Quick Calc</span></button>
+<button type="button" data-view="history"><svg viewBox="0 0 24 24"><path d="M7 4h12v16H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm1 0v16m3-12h5m-5 4h5m-5 4h4"/></svg><span>Log</span></button>
+<button type="button" data-view="deviation"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10m4-6h3m-3 3h3"/></svg><span>Deviation</span></button></nav>
 <section id="entry"><div class="card">
 <div class="section">OBSERVATION TIME · GMT / UTC</div>
 <div class="time-panel"><label class="field"><span>DATE (GMT)</span><input id="gmtDate" type="date"></label><div class="time-fields"><label class="field"><span>HOUR</span><select id="gmtHour" aria-label="GMT hour"></select></label><label class="field"><span>MINUTE</span><select id="gmtMinute" aria-label="GMT minute"></select></label><label class="field"><span>SECOND</span><select id="gmtSecond" aria-label="GMT second"></select></label></div><button class="secondary utc-now" id="setUtcNow" type="button">NOW</button><div class="utc-chip">UTC <b>+00:00</b></div></div>
 <div class="section">SHIP'S POSITION</div>
 <div class="position-panel">
- <div class="position-head"><div><b>Latitude</b><small>North / South</small></div><div><b>Longitude</b><small>East / West</small></div></div>
+ 
  <div class="position-grid">
-  <div class="coord-control"><select id="latDeg" aria-label="Latitude degrees"></select><span>°</span><select id="latMin" aria-label="Latitude whole minutes"></select><span>.</span><select id="latMinDec" aria-label="Latitude minute tenths"></select><span>′</span><select id="latHem" aria-label="Latitude hemisphere"><option>N</option><option>S</option></select></div>
-  <div class="coord-control"><select id="lonDeg" aria-label="Longitude degrees"></select><span>°</span><select id="lonMin" aria-label="Longitude whole minutes"></select><span>.</span><select id="lonMinDec" aria-label="Longitude minute tenths"></select><span>′</span><select id="lonHem" aria-label="Longitude hemisphere"><option>E</option><option>W</option></select></div>
+  <div class="coord-group"><div class="coord-caption">Latitude <small>N / S</small></div><div class="coord-control"><select id="latDeg" aria-label="Latitude degrees"></select><span>°</span><select id="latMin" aria-label="Latitude whole minutes"></select><span>.</span><select id="latMinDec" aria-label="Latitude minute tenths"></select><span>′</span><select id="latHem" aria-label="Latitude hemisphere"><option>N</option><option>S</option></select></div></div>
+  <div class="coord-group"><div class="coord-caption">Longitude <small>E / W</small></div><div class="coord-control"><select id="lonDeg" aria-label="Longitude degrees"></select><span>°</span><select id="lonMin" aria-label="Longitude whole minutes"></select><span>.</span><select id="lonMinDec" aria-label="Longitude minute tenths"></select><span>′</span><select id="lonHem" aria-label="Longitude hemisphere"><option>E</option><option>W</option></select></div></div>
  </div>
  <div class="position-hint">Градусы, целые минуты и десятые минуты выбираются отдельно. Точность до 0.1′</div>
  <button class="secondary" id="useGps" type="button" style="width:100%;margin-top:12px">USE CURRENT GPS POSITION</button><div class="position-hint" id="gpsStatus" aria-live="polite">Нажми, чтобы получить координаты с GPS телефона. Браузер запросит разрешение на геолокацию.</div>
 </div>
 <div class="section">CELESTIAL BODY · OBJECT SELECTOR</div>
+<button class="body-picker-trigger" id="bodyPickerOpen" type="button" aria-haspopup="dialog" aria-controls="bodySheet" aria-expanded="false"><span class="body-icon" aria-hidden="true">✦</span><span class="body-picker-copy"><small>SELECT CELESTIAL BODY</small><b id="selectedBodyName">Sun</b><span id="selectedBodyMeta">Tap to choose</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="sheet-overlay hidden" id="bodySheet" role="dialog" aria-modal="true" aria-labelledby="bodySheetTitle">
+<div class="sheet-backdrop" id="bodySheetBackdrop"></div>
+<div class="sheet-panel"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-heading"><div><div class="tag">OBJECT SELECTOR</div><h2 id="bodySheetTitle">Celestial body</h2></div><button id="bodySheetClose" type="button" class="sheet-close" aria-label="Close celestial picker">×</button></div>
 <div class="celestial-picker">
  <label class="field"><span>SEARCH OBJECT BY NAME</span><input id="bodySearch" type="search" autocomplete="off" placeholder="Например, Sirius, Venus, Polaris"></label>
  <div class="category-tabs" id="bodyCategories">
@@ -176,7 +305,7 @@ button{min-height:44px;-webkit-tap-highlight-color:transparent}
  <div class="catalog-heading"><span id="catalogTitle">VISIBLE OBJECTS</span><span id="catalogCount">—</span></div>
  <div class="celestial-list" id="celestialList"><div class="catalog-empty">Введи дату и координаты, чтобы рассчитать видимость</div></div>
  <div class="catalog-note">Показан каталог небесных тел. Отрицательная высота означает, что объект находится ниже геометрического горизонта. Высота и азимут рассчитываются для введённых GMT и координат судна.</div>
-</div>
+</div></div></div>
 <label class="hidden"><select id="bodyType"><option value="Sun">Sun</option><option value="Moon">Moon</option><option value="planet">Planet</option><option value="star">Star</option></select></label>
 <label class="hidden" id="planetWrap"><select id="planet"><option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option><option>Pluto</option></select></label>
 <label class="hidden" id="starNameWrap"><select id="starName"></select></label>
@@ -195,24 +324,26 @@ button{min-height:44px;-webkit-tap-highlight-color:transparent}
 </div>
 <div class="note" id="variationPreview" style="margin-top:10px">Если год и годовое изменение не указаны, введённое склонение считается актуальным. Год наблюдения берётся из даты GMT.</div>
 <div class="warning">Время вводится именно в GMT/UTC, не в местном судовом времени. Для звёзд используется встроенный каталог навигационных звёзд с координатами J2000. True Azimuth автоматически обновляется при изменении даты, времени, координат или выбранного объекта.</div>
-<div id="validationBox" class="validation-box" role="status" aria-live="polite"></div><button class="btn" id="calculate">CALCULATE CELESTIAL AZIMUTH & ERRORS</button>
+<div id="validationBox" class="validation-box" role="status" aria-live="polite"></div>
 <p class="note">Расчёт истинного азимута выполняется астрономической библиотекой Astronomy Engine. Для объектов Солнечной системы используется топоцентрическое положение с учётом координат наблюдателя. Азимут отсчитывается от истинного севера по часовой стрелке.</p>
 <button class="secondary" id="resetEntry" type="button" style="width:100%;margin-top:16px">RESET INPUTS</button><p class="note" style="text-align:center">Очистить введённые данные, сохранив GPS-координаты и время GMT/UTC.</p>
 </div>
 <div class="card hidden" id="result">
-<div class="result-heading"><div><div class="result-kicker">OBSERVATION COMPLETE</div><h2>Compass correction</h2></div><div class="result-stamp">CE<br>LOG</div></div>
-<div class="result-hero-grid">
+<div class="result-heading"><div><div class="result-kicker">CALCULATION RESULT</div><h2>Compass correction</h2></div><div class="result-stamp">CE<br>LOG</div></div>
+<div class="warning" id="visibilityNote"></div><div class="result-hero-grid">
+ <div class="result-hero gyro-hero"><div class="hero-label">GYRO ERROR</div><strong id="geOut">—</strong><div class="hero-formula">True Azimuth − Gyro Bearing</div><div class="hero-foot">EAST (+) / WEST (−)</div></div>
  <div class="result-hero ce-hero"><div class="hero-label">COMPASS ERROR</div><strong id="ceOut">—</strong><div class="hero-formula">True Heading − Compass Heading</div><div class="hero-foot">EAST (+) / WEST (−)</div></div>
  <div class="result-hero dev-hero"><div class="hero-label">DEVIATION</div><strong id="devOut">—</strong><div class="hero-formula">Compass Error − Variation</div><div class="hero-foot">EAST (+) / WEST (−)</div></div>
 </div>
-<div class="result-subtitle">CALCULATION DETAILS</div>
+<div id="mainDeviationCardCheck" class="warning hidden"></div><div class="result-subtitle">CALCULATION DETAILS</div>
 <div class="results">
  <div class="metric"><small>TRUE AZIMUTH</small><strong id="taOut">—</strong><div class="detail" id="altOut">Altitude —</div></div>
- <div class="metric"><small>GYRO ERROR</small><strong id="geOut">—</strong><div class="detail">TA − Gyro Bearing</div></div>
+ 
  <div class="metric"><small>TRUE HEADING</small><strong id="thOut">—</strong><div class="detail">Gyro Heading + Gyro Error</div></div>
  <div class="metric"><small>CHART VARIATION</small><strong id="varOut">—</strong><div class="detail">Entered chart value</div></div>
 </div>
-<div class="warning" id="visibilityNote"></div><div id="mainDeviationCardCheck" class="warning hidden"></div><button class="btn" id="save">SAVE OBSERVATION TO LOG</button></div></section>
+</div>
+<div id="entryActions" class="entry-actions"><div class="entry-action-status" id="entryActionStatus" role="status" aria-live="polite">Ready for observation</div><div class="entry-action-buttons"><button class="btn" id="calculate" type="button">Calculate</button><button class="secondary" id="save" type="button" disabled>Save to log</button></div></div></section>
 <section id="quick" class="hidden"><div class="card">
 <div class="section">QUICK CALCULATOR · MANUAL INPUT</div>
 <h2 style="margin:0 0 8px">Gyro / Compass calculations</h2>
@@ -243,28 +374,28 @@ button{min-height:44px;-webkit-tap-highlight-color:transparent}
 <h2 style="margin:0 0 8px">Ship's Deviation Card</h2>
 <p class="note" style="margin:0 0 14px">Certificate data entered from the vessel's card. Positive = East, negative = West. Edit the values below if the official card is updated.</p>
 <div class="grid">
-<label class="field"><span>000° DEVIATION (°)</span><input class="dev-card-value" id="devCard000" type="number" inputmode="decimal" step=".1" value="-0.1"></label>
-<label class="field"><span>045° DEVIATION (°)</span><input class="dev-card-value" id="devCard045" type="number" inputmode="decimal" step=".1" value="0.6"></label>
-<label class="field"><span>090° DEVIATION (°)</span><input class="dev-card-value" id="devCard090" type="number" inputmode="decimal" step=".1" value="-0.9"></label>
-<label class="field"><span>135° DEVIATION (°)</span><input class="dev-card-value" id="devCard135" type="number" inputmode="decimal" step=".1" value="-1.9"></label>
-<label class="field"><span>180° DEVIATION (°)</span><input class="dev-card-value" id="devCard180" type="number" inputmode="decimal" step=".1" value="-0.9"></label>
-<label class="field"><span>225° DEVIATION (°)</span><input class="dev-card-value" id="devCard225" type="number" inputmode="decimal" step=".1" value="0.1"></label>
-<label class="field"><span>270° DEVIATION (°)</span><input class="dev-card-value" id="devCard270" type="number" inputmode="decimal" step=".1" value="0.1"></label>
-<label class="field"><span>315° DEVIATION (°)</span><input class="dev-card-value" id="devCard315" type="number" inputmode="decimal" step=".1" value="-1"></label>
+<label class="field"><span>000° DEVIATION (°)</span><input class="dev-card-value" id="devCard000" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>045° DEVIATION (°)</span><input class="dev-card-value" id="devCard045" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>090° DEVIATION (°)</span><input class="dev-card-value" id="devCard090" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>135° DEVIATION (°)</span><input class="dev-card-value" id="devCard135" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>180° DEVIATION (°)</span><input class="dev-card-value" id="devCard180" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>225° DEVIATION (°)</span><input class="dev-card-value" id="devCard225" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>270° DEVIATION (°)</span><input class="dev-card-value" id="devCard270" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
+<label class="field"><span>315° DEVIATION (°)</span><input class="dev-card-value" id="devCard315" type="number" inputmode="decimal" step=".1" placeholder="Not set"></label>
 <label class="field"><span>WARNING THRESHOLD (°)</span><input id="devWarnThreshold" type="number" inputmode="decimal" min="0" max="30" step=".1" value="2"></label>
 <label class="field"><span>CRITICAL THRESHOLD (°)</span><input id="devCriticalThreshold" type="number" inputmode="decimal" min="0" max="30" step=".1" value="3"></label>
-<label class="field full"><span>IMO RECERTIFY DATE</span><input id="devCardDate" type="text" value="21 Apr 2028"></label>
+<label class="field full"><span>IMO RECERTIFY DATE</span><input id="devCardDate" type="text" placeholder="Certificate date"></label>
 </div>
 <div id="devCardStatus" class="note" style="margin-top:12px"></div>
-<div class="backup-actions"><button class="secondary" id="saveDeviationCard" type="button">Save Deviation Card</button><button class="secondary" id="resetDeviationCard" type="button">Restore certificate values</button></div>
-<p class="note">Reference values: N −0.1°, NE +0.6°, E −0.9°, SE −1.9°, S −0.9°, SW +0.1°, W +0.1°, NW −1.0°. Interpolation is circular across 315°–000°.</p>
+<div class="backup-actions"><button class="secondary" id="saveDeviationCard" type="button">Save Deviation Card</button><button class="secondary" id="resetDeviationCard" type="button">Clear test card</button></div>
+<p class="note">No ship-specific values are preloaded. Enter all eight values from the vessel’s official deviation card. Interpolation is circular across 315°–000°.</p>
 </div></section>
-<section id="history" class="hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><h2 style="margin:0">Saved observations</h2><button class="secondary" id="export">Export CSV</button></div><div class="backup-actions"><button class="secondary" id="backupExport">Сохранить резервную копию</button><button class="secondary" id="backupImport">Восстановить из файла</button><input id="backupFile" type="file" accept=".json,application/json"></div><p class="note">Резервная копия содержит сохранённые наблюдения. Храни файл отдельно от телефона.</p><div class="tablewrap"><table><thead><tr><th rowspan="2">GMT</th><th colspan="2">Ship’s Position</th><th colspan="2">Ship’s Head</th><th colspan="3">Bearing</th><th rowspan="2">Object</th><th rowspan="2">Gyro Error</th><th rowspan="2">Compass Error</th><th rowspan="2">Var E/W</th><th rowspan="2">Dev E/W</th><th rowspan="2">Remarks</th></tr><tr><th>Lat</th><th>Long</th><th>Gyro</th><th>Mag</th><th>True</th><th>Gyro</th><th>Mag</th></tr></thead><tbody id="rows"><tr><td colspan="14" class="empty">Пока нет записей</td></tr></tbody></table></div><button class="secondary" id="clear" style="width:100%;margin-top:13px">Clear log</button></div></section>
-<footer>East (+), West (−). Все угловые разности нормализуются к ±180°.<br>Не использовать как единственный источник для навигационных решений. Сверяйте с Nautical Almanac / approved bridge procedures.<div class="app-version">COMPASS ERROR LOG <b>v1.21.1</b><span>BUILD 2026-12-09 · STAR SELECTION FIX</span></div></footer>
+<section id="history" class="hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><h2 style="margin:0">Saved observations</h2><button class="secondary" id="export">Export CSV</button></div><div class="backup-actions"><button class="secondary" id="backupExport">Сохранить резервную копию</button><button class="secondary" id="backupImport">Восстановить из файла</button><input id="backupFile" type="file" accept=".json,application/json"></div><p class="note">Резервная копия содержит сохранённые наблюдения. Храни файл отдельно от телефона.</p><div id="historyCards" class="history-cards" aria-label="Recent observations"></div><details class="full-log" id="fullLogTable"><summary>Full observation table <span>›</span></summary><div class="tablewrap"><table><thead><tr><th rowspan="2">GMT</th><th colspan="2">Ship’s Position</th><th colspan="2">Ship’s Head</th><th colspan="3">Bearing</th><th rowspan="2">Object</th><th rowspan="2">Gyro Error</th><th rowspan="2">Compass Error</th><th rowspan="2">Var E/W</th><th rowspan="2">Dev E/W</th><th rowspan="2">Remarks</th></tr><tr><th>Lat</th><th>Long</th><th>Gyro</th><th>Mag</th><th>True</th><th>Gyro</th><th>Mag</th></tr></thead><tbody id="rows"><tr><td colspan="14" class="empty">Пока нет записей</td></tr></tbody></table></div></details><button class="secondary" id="clear" style="width:100%;margin-top:13px">Clear log</button></div></section>
+<footer>East (+), West (−). Все угловые разности нормализуются к ±180°.<br>Не использовать как единственный источник для навигационных решений. Сверяйте с Nautical Almanac / approved bridge procedures.<div class="app-version">COMPASS ERROR LOG <b>v1.21.1-ui1-public</b><span>BUILD 2026-12-23 · TEST ONLY</span></div></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), norm=x=>((x%360)+360)%360, diff=(a,b)=>{let d=norm(a-b);return d>180?d-360:d}, f=x=>Number.isFinite(x)?norm(x).toFixed(1)+'°':'—', signed=x=>Number.isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'° '+(x>=0?'E':'W'):'—';
-let current=null,log=[];try{log=JSON.parse(localStorage.getItem('compassErrorLog')||'[]')}catch{}
+let current=null,log=[];try{log=JSON.parse(localStorage.getItem('compassErrorLog-ui-test')||'[]')}catch{}
 function setDefaultTime(){const d=new Date();$('gmtDate').value=d.toISOString().slice(0,10);$('gmtHour').value=String(d.getUTCHours());$('gmtMinute').value=String(d.getUTCMinutes());$('gmtSecond').value=String(d.getUTCSeconds())}
 setDefaultTime();
 $('setUtcNow').onclick=()=>{setDefaultTime();saveDraft();updateAzimuthPreview()};
@@ -331,7 +462,7 @@ function renderCelestialCatalogItems(catalog){
  list.innerHTML=filtered.length?filtered.map(item=>{
   const itemKey=item.type==='star'?'star:'+item.index:item.type==='planet'?'planet:'+item.name:item.type;
   const below=item.altitude<0,low=item.altitude>=0&&item.altitude<5;
-  return '<button type="button" class="celestial-option'+(itemKey===key?' selected':'')+((below||low)?' low-alt':'')+'" data-object-type="'+item.type+'" data-object-name="'+esc(item.name)+'" data-object-index="'+(item.index??'')+'"><b>'+esc(item.name)+'</b><small>Alt '+(item.altitude>=0?'+':'')+item.altitude.toFixed(1)+'° · Az '+f(item.azimuth)+'°'+(below?' · <span class="low-tag">BELOW HORIZON</span>':low?' · <span class="low-tag">LOW ALT</span>':'')+'</small></button>';
+  return '<button type="button" class="celestial-option'+(itemKey===key?' selected':'')+((below||low)?' low-alt':'')+'" data-object-type="'+item.type+'" data-object-name="'+esc(item.name)+'" data-object-index="'+(item.index??'')+'"><b>'+esc(item.name)+'</b><small>Alt '+(item.altitude>=0?'+':'')+item.altitude.toFixed(1)+'° · Az '+f(item.azimuth)+(below?' · <span class="low-tag">BELOW HORIZON</span>':low?' · <span class="low-tag">LOW ALT</span>':'')+'</small></button>';
  }).join(''):'<div class="catalog-empty">Нет объектов по этому запросу</div>';
  const favorites=catalog.filter(item=>(item.type==='star'&&QUICK_STAR_NAMES.includes(item.name)&&item.altitude>=0)||QUICK_BODY_NAMES.includes(item.name));
  const order={Sun:0,Moon:1,Venus:2,Mars:3,Jupiter:4,Saturn:5};
@@ -377,27 +508,28 @@ $('quickCalculate').onclick=()=>{
  $('qTrueHeading').textContent=f(trueHeading);
  $('qCompassError').textContent=signed(compassError);
  $('qDeviation').textContent=signed(deviation);
- const cardCheck=deviationCardComparison(deviation,values.qCompassHeading);$('qDeviationCardCheck').innerHTML=comparisonHtml(cardCheck);$('qDeviationCardCheck').classList.remove('hidden');$('qDeviationCardCheck').style.borderColor=cardCheck.status==='WARNING'?'#a9534a':cardCheck.status==='CHECK'?'#9a743b':'#477d65';
+ const cardCheck=deviationCardComparison(deviation,values.qCompassHeading);$('qDeviationCardCheck').innerHTML=comparisonHtml(cardCheck);$('qDeviationCardCheck').classList.remove('hidden');$('qDeviationCardCheck').style.borderColor=cardCheck.status==='WARNING'?'#a9534a':cardCheck.status==='CHECK'?'#9a743b':cardCheck.status==='NOT SET'?'var(--warning-line)':'#477d65';
  $('quickResults').classList.remove('hidden');
 };
 
 /* v1.11.0: ship deviation card and comparison */
-const DEVIATION_CARD_DEFAULT={values:[-0.1,0.6,-0.9,-1.9,-0.9,0.1,0.1,-1.0],warning:2,critical:3,date:'21 Apr 2028'};
+const DEVIATION_CARD_DEFAULT={values:Array(8).fill(null),warning:2,critical:3,date:''};
 let deviationCard={...DEVIATION_CARD_DEFAULT,values:[...DEVIATION_CARD_DEFAULT.values]};
+function hasDeviationCard(card=deviationCard){return Array.isArray(card.values)&&card.values.length===8&&card.values.every(v=>Number.isFinite(v)&&Math.abs(v)<=30)&&Number.isFinite(card.warning)&&Number.isFinite(card.critical)&&card.warning>=0&&card.critical>card.warning&&card.critical<=30}
 function loadDeviationCard(){
- try{const saved=JSON.parse(localStorage.getItem('compassDeviationCard')||'null');if(saved&&Array.isArray(saved.values)&&saved.values.length===8&&saved.values.every(Number.isFinite))deviationCard={...DEVIATION_CARD_DEFAULT,...saved,values:[...saved.values]}}catch(e){console.warn('Deviation Card load failed',e)}
+ try{const saved=JSON.parse(localStorage.getItem('compassDeviationCard-ui-test')||'null');if(saved&&hasDeviationCard(saved))deviationCard={...DEVIATION_CARD_DEFAULT,...saved,values:[...saved.values]}}catch(e){console.warn('Deviation Card load failed',e)}
 }
-function deviationCardInputs(){return [0,45,90,135,180,225,270,315].map((h,i)=>Number($('devCard'+String(h).padStart(3,'0')).value))}
+function deviationCardInputs(){return [0,45,90,135,180,225,270,315].map(h=>{const raw=$('devCard'+String(h).padStart(3,'0')).value.trim();return raw===''?null:Number(raw)})}
 function persistDeviationCard(){
  const values=deviationCardInputs(),warning=Number($('devWarnThreshold').value),critical=Number($('devCriticalThreshold').value),date=$('devCardDate').value.trim();
- if(values.some(v=>!Number.isFinite(v)||Math.abs(v)>30)||!Number.isFinite(warning)||!Number.isFinite(critical)||warning<0||critical<=warning||critical>30){$('devCardStatus').textContent='Проверь значения: девиация ±30°, пороги должны быть корректными, Critical больше Warning.';return}
+ if(values.some(v=>!Number.isFinite(v)||Math.abs(v)>30)||!Number.isFinite(warning)||!Number.isFinite(critical)||warning<0||critical<=warning||critical>30){$('devCardStatus').textContent='Укажи все восемь значений официальной карточки (±30°) и корректные пороги; изменения не сохранены.';return}
  deviationCard={values,warning,critical,date};
- try{localStorage.setItem('compassDeviationCard',JSON.stringify(deviationCard));$('devCardStatus').textContent='Карточка сохранена на этом устройстве · '+(date||'без даты');}catch(e){$('devCardStatus').textContent='Не удалось сохранить карточку: '+e.message}
+ try{localStorage.setItem('compassDeviationCard-ui-test',JSON.stringify(deviationCard));$('devCardStatus').textContent='Карточка сохранена на этом устройстве · '+(date||'без даты');}catch(e){$('devCardStatus').textContent='Не удалось сохранить карточку: '+e.message}
 }
 function renderDeviationCardInputs(){
- [0,45,90,135,180,225,270,315].forEach((h,i)=>$('devCard'+String(h).padStart(3,'0')).value=deviationCard.values[i]);
+ [0,45,90,135,180,225,270,315].forEach((h,i)=>$('devCard'+String(h).padStart(3,'0')).value=deviationCard.values[i]??'');
  $('devWarnThreshold').value=deviationCard.warning;$('devCriticalThreshold').value=deviationCard.critical;$('devCardDate').value=deviationCard.date||'';
- $('devCardStatus').textContent='Загружена карточка · '+(deviationCard.date||'дата не указана')+' · East (+) / West (−)';
+ $('devCardStatus').textContent=hasDeviationCard()?'Загружена карточка · '+(deviationCard.date||'дата не указана')+' · East (+) / West (−)':'Карточка не задана · введи официальные значения судна';
 }
 function cardDeviationAt(heading){
  const hs=[0,45,90,135,180,225,270,315],v=deviationCard.values;
@@ -408,18 +540,20 @@ function cardDeviationAt(heading){
  return v[idx]+(v[next]-v[idx])*t;
 }
 function deviationCardComparison(actual,heading){
+ if(!hasDeviationCard())return {expected:null,actual,delta:null,abs:null,status:'NOT SET',heading:norm(heading)};
  const expected=cardDeviationAt(heading),delta=diff(actual,expected),abs=Math.abs(delta);
  const status=abs>deviationCard.critical?'WARNING':abs>deviationCard.warning?'CHECK':'NORMAL';
  return {expected,actual,delta,abs,status,heading:norm(heading)};
 }
 function comparisonHtml(c){
+ if(c.status==='NOT SET')return '<b>DEVIATION CARD · NOT SET</b><br>Сравнение недоступно. Введи официальную карточку девиации судна во вкладке Deviation.';
  const color=c.status==='WARNING'?'#ef9b91':c.status==='CHECK'?'#e9c17e':'#9bd8b6';
  return '<b>DEVIATION CARD · '+c.status+'</b><br>Compass heading: '+f(c.heading)+'<br>Card deviation: '+signed(c.expected)+'<br>Calculated deviation: '+signed(c.actual)+'<br>Difference: <b style="color:'+color+'">'+c.abs.toFixed(1)+'°</b><br><span style="opacity:.8">Thresholds: CHECK > '+deviationCard.warning.toFixed(1)+'° · WARNING > '+deviationCard.critical.toFixed(1)+'°</span>';
 }
 loadDeviationCard();
 renderDeviationCardInputs();
 $('saveDeviationCard').onclick=()=>{persistDeviationCard()};
-$('resetDeviationCard').onclick=()=>{deviationCard={...DEVIATION_CARD_DEFAULT,values:[...DEVIATION_CARD_DEFAULT.values]};renderDeviationCardInputs();try{localStorage.setItem('compassDeviationCard',JSON.stringify(deviationCard))}catch{}};
+$('resetDeviationCard').onclick=()=>{deviationCard={...DEVIATION_CARD_DEFAULT,values:[...DEVIATION_CARD_DEFAULT.values]};renderDeviationCardInputs();try{localStorage.setItem('compassDeviationCard-ui-test',JSON.stringify(deviationCard))}catch{}};
 document.querySelectorAll('.dev-card-value,#devWarnThreshold,#devCriticalThreshold,#devCardDate').forEach(el=>el.addEventListener('change',()=>persistDeviationCard()));
 
 function n(id){let s=$(id).value.trim();return s===''?null:Number(s)}
@@ -508,7 +642,7 @@ function updateAzimuthPreview(){
   saveDraft();
   $('azPreviewValue').textContent=f(a.az);
   $('azPreviewDetail').textContent=a.bodyName+' · '+$('gmtDate').value+' '+['gmtHour','gmtMinute','gmtSecond'].map(id=>$(id).value.padStart(2,'0')).join(':')+' GMT';
-  $('selectedVisibility').textContent='Altitude '+(a.altitude>=0?'+':'')+a.altitude.toFixed(1)+'° · True Azimuth '+f(a.az)+'°'+(a.altitude<5?' · НИЗКО НАД ГОРИЗОНТОМ':'');
+  $('selectedVisibility').textContent='Altitude '+(a.altitude>=0?'+':'')+a.altitude.toFixed(1)+'° · True Azimuth '+f(a.az)+(a.altitude<5?' · НИЗКО НАД ГОРИЗОНТОМ':'');
   $('azPreview').style.borderColor=a.altitude<5?'#9b6336':'var(--accent)';
  }catch(e){
   $('azPreviewValue').textContent='—';$('azPreviewDetail').textContent=e.message;$('selectedVisibility').textContent='';
@@ -536,7 +670,7 @@ $('calculate').onclick=()=>{
   const bodyName=a.bodyName;
   current={gmt:a.date.toISOString(),lat:a.lat,lon:a.lon,body:bodyName.trim(),azimuth:a.az,altitude:a.altitude,gyroBearing:gb,gyroError:ge,gyroHeading:gh,magHeading:mh,trueHeading,compassError:ce,variation,deviation:dev,variationChartValue:n('varVal'),variationChartDirection:Number($('varDir').value),variationEpoch:n('varEpoch'),variationAnnualChange:n('varAnnual'),variationAnnualDirection:Number($('varAnnualDir').value)};
   $('taOut').textContent=f(a.az);$('altOut').textContent='Altitude '+(a.altitude>=0?'+':'')+a.altitude.toFixed(1)+'°';$('geOut').textContent=signed(ge);$('thOut').textContent=f(trueHeading);$('ceOut').textContent=signed(ce);$('varOut').textContent=signed(variation);$('devOut').textContent=signed(dev);
-  const mainCardCheck=deviationCardComparison(dev,mh);$('mainDeviationCardCheck').innerHTML=comparisonHtml(mainCardCheck);$('mainDeviationCardCheck').classList.remove('hidden');$('mainDeviationCardCheck').style.borderColor=mainCardCheck.status==='WARNING'?'#a9534a':mainCardCheck.status==='CHECK'?'#9a743b':'#477d65';
+  const mainCardCheck=deviationCardComparison(dev,mh);$('mainDeviationCardCheck').innerHTML=comparisonHtml(mainCardCheck);$('mainDeviationCardCheck').classList.remove('hidden');$('mainDeviationCardCheck').style.borderColor=mainCardCheck.status==='WARNING'?'#a9534a':mainCardCheck.status==='CHECK'?'#9a743b':mainCardCheck.status==='NOT SET'?'var(--warning-line)':'#477d65';
   current.deviationCard={heading:mainCardCheck.heading,expected:mainCardCheck.expected,actual:mainCardCheck.actual,difference:mainCardCheck.delta,status:mainCardCheck.status,cardDate:deviationCard.date};
   $('visibilityNote').textContent=a.altitude<0?'ВНИМАНИЕ: объект геометрически ниже горизонта в указанное время/месте. Проверь дату, GMT, координаты и наблюдение.':a.altitude<5?'Объект низко над горизонтом. Атмосферная рефракция и условия наблюдения могут заметно влиять на результат.':'Проверь совпадение выбранного объекта с фактически наблюдаемым телом и корректность исходных показаний.';
   if(a.altitude<0)check.warnings.push('Выбранный объект ниже геометрического горизонта. Убедись, что объект и время указаны верно.');
@@ -544,20 +678,20 @@ $('calculate').onclick=()=>{
   showValidation([],check.warnings);$('result').classList.remove('hidden');
  }catch(e){showValidation([e.message||String(e)],[]);$('validationBox').scrollIntoView({behavior:'smooth',block:'center'})}
 };
-$('save').onclick=()=>{if(!current)return;log.unshift(current);localStorage.setItem('compassErrorLog',JSON.stringify(log));localStorage.removeItem(DRAFT_KEY);render();alert('Запись сохранена в журнале этого браузера.')};
+$('save').onclick=()=>{if(!current)return;log.unshift(current);localStorage.setItem('compassErrorLog-ui-test',JSON.stringify(log));localStorage.removeItem(DRAFT_KEY);render();alert('Запись сохранена в журнале этого браузера.')};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function formatCoordDM(value,isLat){const abs=Math.abs(value),deg=Math.floor(abs),minutes=(abs-deg)*60,rounded=Math.round(minutes*10)/10;const carry=rounded>=60?1:0,d=deg+carry,m=carry?0:rounded,hem=isLat?(value<0?'S':'N'):(value<0?'W':'E');return String(d).padStart(isLat?2:3,'0')+' '+m.toFixed(1)+' '+hem;}
 function getRepeaterSide(r){const relative=diff(r.gyroBearing,r.gyroHeading);return Math.abs(relative)<=45?'Center':relative>45?'Stbd side':'Port side';}
 function render(){const body=$('rows');body.innerHTML=log.length?log.map(r=>{const magBearing=norm(r.azimuth-r.variation);return '<tr><td>'+esc(r.gmt?.replace('T',' '))+'</td><td>'+formatCoordDM(r.lat,true)+'</td><td>'+formatCoordDM(r.lon,false)+'</td><td>'+f(r.gyroHeading)+'</td><td>'+f(r.magHeading)+'</td><td>'+f(r.azimuth)+'</td><td>'+f(r.gyroBearing)+'</td><td>'+f(magBearing)+'</td><td>'+esc(r.body)+'</td><td>'+signed(r.gyroError)+'</td><td>'+signed(r.compassError)+'</td><td>'+signed(r.variation)+'</td><td>'+signed(r.deviation)+'</td><td>'+getRepeaterSide(r)+'</td></tr>'}).join(''):'<tr><td colspan="13" class="empty">Пока нет записей</td></tr>'}
-$('export').onclick=()=>{const keys=['gmt','lat','lon','body','azimuth','gyroBearing','gyroError','gyroHeading','magHeading','trueHeading','compassError','variation','deviation','altitude','heel','remarks','initials'],heads=['GMT','Latitude','Longitude','Celestial body','True azimuth','Gyro bearing','Gyro error','Gyro heading','Compass heading','True heading','Compass error','Variation','Deviation','Altitude','Heel','Remarks','Initials'];const csv='\ufeff'+[heads,...log.map(r=>keys.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='compass-error-log.csv';a.click();URL.revokeObjectURL(a.href)};
-$('clear').onclick=()=>{if(confirm('Удалить весь журнал?')){log=[];localStorage.removeItem('compassErrorLog');render()}};
+$('export').onclick=()=>{const keys=['gmt','lat','lon','body','azimuth','gyroBearing','gyroError','gyroHeading','magHeading','trueHeading','compassError','variation','deviation','altitude','heel','remarks','initials'],heads=['GMT','Latitude','Longitude','Celestial body','True azimuth','Gyro bearing','Gyro error','Gyro heading','Compass heading','True heading','Compass error','Variation','Deviation','Altitude','Heel','Remarks','Initials'];const csv='\ufeff'+[heads,...log.map(r=>keys.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='compass-error-log-ui-test.csv';a.click();URL.revokeObjectURL(a.href)};
+$('clear').onclick=()=>{if(confirm('Удалить весь журнал?')){log=[];localStorage.removeItem('compassErrorLog-ui-test');render()}};
 /* v1.7.0: JSON backup and restore for the local observation journal */
 $('backupExport').onclick=()=>{
  try{
   const payload={app:'Compass Error Log',formatVersion:1,exportedAt:new Date().toISOString(),observations:log};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='compass-error-log-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  a.href=url;a.download='compass-error-log-ui-test-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }catch(e){alert('Не удалось создать резервную копию: '+e.message)}
 };
@@ -575,7 +709,7 @@ $('backupFile').onchange=async event=>{
   let added=0;
   payload.observations.forEach(r=>{const key=[r.gmt,r.body,r.lat,r.lon,r.azimuth,r.gyroBearing].join('|');if(!keys.has(key)){log.push(r);keys.add(key);added++}});
   log.sort((a,b)=>String(b.gmt).localeCompare(String(a.gmt)));
-  localStorage.setItem('compassErrorLog',JSON.stringify(log));render();
+  localStorage.setItem('compassErrorLog-ui-test',JSON.stringify(log));render();
   alert('Импорт завершён. Добавлено записей: '+added+'. Дубликаты пропущены.');
  }catch(e){alert('Импорт не выполнен: '+e.message)}
  finally{event.target.value=''}
@@ -589,7 +723,7 @@ function updateDeviceStatus(){
 window.addEventListener('online',updateDeviceStatus);window.addEventListener('offline',updateDeviceStatus);updateDeviceStatus();
 if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{$('cacheLabel').textContent=navigator.onLine?'Офлайн-кэш готов · журнал на устройстве':'Офлайн-кэш доступен · журнал на устройстве'}).catch(()=>{});
 /* v1.8.0: restore last inputs and position, but always start with current UTC */
-const DRAFT_KEY='compassErrorDraft';
+const DRAFT_KEY='compassErrorDraft-ui-test';
 try{
  const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
  if(draft&&typeof draft==='object'){
@@ -629,6 +763,56 @@ $('resetEntry').addEventListener('click',()=>{
  $('resetEntry').textContent='RESET INPUTS';
 });
 render();updateAzimuthPreview();
+
+/* Test-only UI additions. Numerical functions and observation schema remain those of v1.21.1. */
+(function(){
+ const nightKey='compassNightTheme-ui-test';
+ let mode=false;try{mode=localStorage.getItem(nightKey)==='true'}catch{}
+ function applyNight(){document.documentElement.dataset.night=String(mode);$('themeToggle').setAttribute('aria-pressed',String(mode));$('themeToggle').querySelector('span').textContent=mode?'Night on':'Night';document.querySelector('meta[name=theme-color]').content=mode?'#10100f':'#111820'}
+ applyNight();
+ $('themeToggle').addEventListener('click',()=>{mode=!mode;applyNight();try{localStorage.setItem(nightKey,String(mode))}catch{}});
+ const sheet=$('bodySheet'),trigger=$('bodyPickerOpen'),closer=$('bodySheetClose');
+ const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function selectedName(){const t=$('bodyType').value;return t==='star'?(NAV_STARS[Number($('starName').value)]?.[0]||'Star'):t==='planet'?$('planet').value:t}
+ function syncSelected(){ $('selectedBodyName').textContent=selectedName()||'Choose an object';const selected=$('selectedVisibility').textContent.trim();$('selectedBodyMeta').textContent=selected||'Search stars, planets, Sun and Moon';}
+ function openSheet(){renderCelestialCatalog();sheet.classList.remove('hidden');document.body.classList.add('sheet-open');trigger.setAttribute('aria-expanded','true');closer.focus({preventScroll:true});}
+ function closeSheet(restore=true){if(sheet.classList.contains('hidden'))return;sheet.classList.add('hidden');document.body.classList.remove('sheet-open');trigger.setAttribute('aria-expanded','false');if(restore)trigger.focus({preventScroll:true});}
+ trigger.addEventListener('click',openSheet);closer.addEventListener('click',()=>closeSheet());$('bodySheetBackdrop').addEventListener('click',()=>closeSheet());
+ document.addEventListener('keydown',e=>{if(sheet.classList.contains('hidden'))return;if(e.key==='Escape'){e.preventDefault();closeSheet();return}
+ if(e.key==='Tab'){const targets=[...sheet.querySelectorAll('button:not([disabled]), input:not([disabled]),select:not([disabled]), [tabindex="0"]')].filter(el=>el.offsetParent!==null);
+  if(!targets.length)return;const first=targets[0],last=targets[targets.length-1];if(e.shiftKey&&(document.activeElement===first||!sheet.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ });
+ const originalChoose=chooseCelestialObject;
+ chooseCelestialObject=function(item){originalChoose(item);syncSelected();closeSheet();syncGuard()};
+ const originalUpdate=updateAzimuthPreview;
+ updateAzimuthPreview=function(){originalUpdate();syncSelected();syncGuard()};
+ const actionStatus=$('entryActionStatus'),saveButton=$('save');
+ let resultSignature=null,alreadySaved=false;
+ const fingerprintIds=['gmtDate','gmtHour','gmtMinute','gmtSecond','latDeg','latMin','latMinDec','latHem','lonDeg','lonMin','lonMinDec','lonHem','bodyType','planet','starName','headGyro','headMag','gyroBearing','varVal','varDir','varEpoch','varAnnual','varAnnualDir'];
+ function fingerprint(){return JSON.stringify([fingerprintIds.map(id=>$(id).value),deviationCard])}
+ function sameObservation(a,b){return ['gmt','lat','lon','body','azimuth','gyroBearing','gyroHeading','magHeading','variation','deviation'].every(k=>a[k]===b[k])}
+ function loseResult(message){current=null;resultSignature=null;alreadySaved=false;saveButton.disabled=true;$('result').classList.add('hidden');actionStatus.textContent=message;}
+ function syncGuard(){if(!current||resultSignature===null){saveButton.disabled=true;return;}if(fingerprint()!==resultSignature){loseResult('Inputs changed · calculate again');return}saveButton.disabled=alreadySaved||log.some(row=>sameObservation(row,current));}
+ document.addEventListener('input',()=>{syncSelected();syncGuard()});
+ document.addEventListener('change',()=>{syncSelected();syncGuard()});
+ document.addEventListener('click',e=>{if(e.target.closest('#setUtcNow,#resetEntry,[data-angle-target],#saveDeviationCard,#resetDeviationCard')){syncSelected();syncGuard();if(e.target.closest('#resetEntry'))loseResult('Ready for observation');}});
+ const originalCalculate=$('calculate').onclick;
+ $('calculate').onclick=()=>{loseResult('Checking inputs…');originalCalculate();if(current&&!$('result').classList.contains('hidden')){resultSignature=fingerprint();alreadySaved=log.some(row=>sameObservation(row,current));actionStatus.textContent=alreadySaved?'Already saved · no duplicate added':current.altitude<0?'⚠ Below horizon · review before saving':current.altitude<5?'⚠ Low altitude · review before saving':current.deviationCard?.status==='WARNING'?'⚠ Deviation card warning · review':current.deviationCard?.status==='CHECK'?'⚠ Check deviation card · review':current.deviationCard?.status==='NOT SET'?'Card not set · comparison unavailable':'Calculated · ready to save';syncGuard();requestAnimationFrame(()=>$('result').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'}));}else{current=null;actionStatus.textContent='Review highlighted inputs';}};
+ $('save').onclick=()=>{
+  if(!current||resultSignature!==fingerprint()){loseResult('Inputs changed · calculate again');return}
+  if(alreadySaved||log.some(row=>sameObservation(row,current))){saveButton.disabled=true;actionStatus.textContent='Already saved · no duplicate added';return;}
+  const next=[current,...log];
+  try{localStorage.setItem('compassErrorLog-ui-test',JSON.stringify(next));log=next;alreadySaved=true;saveButton.disabled=true;actionStatus.textContent='✓ Saved to test log';try{localStorage.removeItem(DRAFT_KEY)}catch{};render();}
+  catch(e){actionStatus.textContent='Unable to save · check storage';alert('Не удалось сохранить запись: '+e.message)}
+ };
+ function renderHistoryCards(){const el=$('historyCards');el.innerHTML=log.length?log.slice(0,30).map(r=>'<article class="history-record"><div class="history-header"><b>'+esc(r.body)+'</b><time>'+esc(r.gmt?.slice(0,19).replace('T',' '))+' UTC</time></div><div class="history-record-metrics"><div><small>Gyro error</small><b>'+signed(r.gyroError)+'</b></div><div><small>Compass error</small><b>'+signed(r.compassError)+'</b></div><div><small>Deviation</small><b>'+signed(r.deviation)+'</b></div></div><p>'+formatCoordDM(r.lat,true)+' · '+formatCoordDM(r.lon,false)+' · '+getRepeaterSide(r)+'</p></article>').join('')+'<p class="note">'+Math.min(log.length,30)+' of '+log.length+' records shown · full table below</p>':'<div class="empty">Тестовый журнал пуст.<br><span class="note">Существующий журнал основной версии не изменён.</span></div>';}
+ const originalRender=render;render=function(){originalRender();renderHistoryCards();syncGuard()};
+ const tabs=[...document.querySelectorAll('[data-view]')];
+ tabs.forEach(b=>{b.addEventListener('click',()=>{closeSheet(false);tabs.forEach(t=>{if(t===b)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'auto'});if(b.dataset.view==='entry')syncGuard();if(b.dataset.view==='history')renderHistoryCards()})});
+ if(matchMedia('(min-width: 700px)').matches)$('fullLogTable').open=true;
+ syncSelected();renderHistoryCards();syncGuard();
+})();
+
 </script><script>
 /* v1.9.1: reliable update detection for installed iOS PWAs */
 if('serviceWorker' in navigator){
