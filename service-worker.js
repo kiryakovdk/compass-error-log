@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='compass-error-log-v1.22.0';
+const CACHE_NAME='compass-error-log-v1.22.1';
 const APP_SHELL=[
  './',
  './index.html',
